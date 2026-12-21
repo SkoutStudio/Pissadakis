@@ -324,7 +324,7 @@ const pad = (n) => String(n).padStart(2, "0");
 
 function media(p, i) {
   return p.src
-    ? `<img src="assets/projects/${p.src}" alt="${p.title}" loading="lazy" />`
+    ? `<img src="assets/projects/${p.src}" alt="${p.title} – ${p.place}" loading="lazy" />`
     : `<div class="placeholder">${pad(i + 1)}</div>`;
 }
 
@@ -443,7 +443,7 @@ function buildServices() {
   const list = document.getElementById("services-list");
   list.innerHTML = cats.map((c, i) => `
     <article class="service" data-cat="${c.id}">
-      <img src="assets/projects/${c.cover}" alt="${c.label}" loading="lazy" />
+      <img src="assets/projects/${c.cover}" alt="${c.label} – ${c.coverTitle}" loading="lazy" />
       <b>${pad(i + 1)}</b><h3>${c.label}</h3><p>${c.text}</p>
     </article>`).join("");
   list.querySelectorAll(".service").forEach((el) => {
